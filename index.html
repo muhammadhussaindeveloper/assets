@@ -17,9 +17,7 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -36,7 +34,6 @@
       height: 100vh;
     }
 
-    /* Toolbar */
     .toolbar {
       display: flex;
       align-items: center;
@@ -58,7 +55,6 @@
     .brand {
       font-weight: 600;
       font-size: 14px;
-      letter-spacing: 0.02em;
       white-space: nowrap;
       margin-right: 6px;
     }
@@ -87,56 +83,20 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
     }
 
-    button:hover:not(:disabled) {
-      background: #2d343e;
-      border-color: #424b57;
-    }
+    button:hover:not(:disabled) { background: #2d343e; border-color: #424b57; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
 
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    input[type="number"] { width: 58px; text-align: center; padding: 0 6px; }
+    input[type="search"] { width: 170px; padding: 0 10px; }
 
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 500;
-    }
+    .page-meta, .status { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .divider { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
 
-    button.primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-
-    input[type="number"] {
-      width: 58px;
-      text-align: center;
-      padding: 0 6px;
-    }
-
-    input[type="search"] {
-      width: 170px;
-      padding: 0 10px;
-    }
-
-    .page-meta {
-      font-size: 13px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .divider {
-      width: 1px;
-      height: 22px;
-      background: var(--border);
-      margin: 0 4px;
-    }
-
-    /* Viewport */
     .viewport {
       position: relative;
       overflow: auto;
@@ -147,22 +107,6 @@
       gap: 20px;
     }
 
-    .viewport.dragover::after {
-      content: "Drop PDF to open";
-      position: fixed;
-      inset: 56px 0 0 0;
-      background: rgba(18, 20, 23, 0.85);
-      border: 2px dashed var(--accent);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--text);
-      z-index: 30;
-      pointer-events: none;
-    }
-
-    /* Empty state */
     .empty {
       margin: auto;
       text-align: center;
@@ -173,36 +117,32 @@
       background: rgba(27, 31, 36, 0.55);
     }
 
-    .empty h2 {
-      margin: 0 0 8px;
-      font-size: 18px;
+    .error-banner {
+      max-width: 720px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(220, 53, 69, 0.16);
+      border: 1px solid rgba(220, 53, 69, 0.5);
+      color: #ffb3ba;
+      font-size: 13px;
     }
 
-    .empty p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    /* Page container */
     .page-shell {
       position: relative;
+      flex: 0 0 auto;
       background: #fff;
       box-shadow: var(--shadow);
       border-radius: 2px;
       overflow: hidden;
     }
 
-    .page-shell canvas {
-      display: block;
-    }
+    .page-shell canvas { display: block; }
 
     .text-layer {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      opacity: 0.28;
       pointer-events: none;
     }
 
@@ -213,30 +153,8 @@
       color: transparent;
     }
 
-    .text-layer span.match {
-      background: #ffeb3b;
-      opacity: 1;
-      border-radius: 2px;
-    }
-
-    .text-layer span.match.active {
-      background: #ff9800;
-    }
-
-    .status {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    @media (max-width: 900px) {
-      .doc-name, .status {
-        display: none;
-      }
-      input[type="search"] {
-        width: 115px;
-      }
-    }
+    .text-layer span.match { background: rgba(255, 235, 59, 0.65); border-radius: 2px; }
+    .text-layer span.match.active { background: rgba(255, 152, 0, 0.85); }
   </style>
 </head>
 <body>
@@ -246,27 +164,25 @@
         <span class="brand">PDF Viewer</span>
         <button id="openBtn" class="primary" type="button">Open PDF</button>
         <input id="fileInput" type="file" accept="application/pdf" hidden />
-        <span id="docName" class="doc-name" title="No file loaded">No file loaded</span>
+        <span id="docName" class="doc-name">No file loaded</span>
       </div>
 
       <div class="group">
-        <button id="prevPage" type="button" disabled aria-label="Previous page">Prev</button>
-        <input id="pageInput" type="number" min="1" value="1" disabled aria-label="Page number" />
+        <button id="prevPage" type="button" disabled>Prev</button>
+        <input id="pageInput" type="number" min="1" value="1" disabled />
         <span id="pageCount" class="page-meta">/ 0</span>
-        <button id="nextPage" type="button" disabled aria-label="Next page">Next</button>
-
+        <button id="nextPage" type="button" disabled>Next</button>
         <div class="divider"></div>
-
-        <button id="zoomOut" type="button" disabled aria-label="Zoom out">-</button>
-        <button id="zoomReset" type="button" disabled title="Reset zoom to 100%">100%</button>
-        <button id="zoomIn" type="button" disabled aria-label="Zoom in">+</button>
+        <button id="zoomOut" type="button" disabled>-</button>
+        <button id="zoomReset" type="button" disabled>100%</button>
+        <button id="zoomIn" type="button" disabled>+</button>
         <button id="fitWidth" type="button" disabled>Fit Width</button>
       </div>
 
       <div class="group">
         <input id="searchInput" type="search" placeholder="Find in document..." disabled />
-        <button id="searchPrev" type="button" disabled title="Previous match">↑</button>
-        <button id="searchNext" type="button" disabled title="Next match">↓</button>
+        <button id="searchPrev" type="button" disabled>↑</button>
+        <button id="searchNext" type="button" disabled>↓</button>
         <span id="searchStatus" class="status"></span>
       </div>
     </header>
@@ -274,7 +190,7 @@
     <main id="viewport" class="viewport">
       <div id="emptyState" class="empty">
         <h2>Drop a PDF here to view</h2>
-        <p>Or click <strong>Open PDF</strong> in the toolbar. Everything renders locally in your browser.</p>
+        <p>Or click <strong>Open PDF</strong> in the toolbar.</p>
         <button id="emptyOpenBtn" class="primary" type="button">Choose PDF File</button>
       </div>
     </main>
@@ -289,15 +205,15 @@
       pdfDoc: null,
       scale: 1.15,
       currentPage: 1,
-      rendering: false,
-      pageText: [],
+      renderGeneration: 0,
+      isSyncingScroll: false,
+      activeTasks: [],
       matches: [],
       activeMatchIndex: -1,
     };
 
     const el = {
       viewport: document.getElementById("viewport"),
-      emptyState: document.getElementById("emptyState"),
       openBtn: document.getElementById("openBtn"),
       emptyOpenBtn: document.getElementById("emptyOpenBtn"),
       fileInput: document.getElementById("fileInput"),
@@ -316,6 +232,21 @@
       searchStatus: document.getElementById("searchStatus"),
     };
 
+    function showError(err) {
+      console.error(err);
+      const banner = document.createElement("div");
+      banner.className = "error-banner";
+      banner.textContent = `Render error: ${err?.message || String(err)}`;
+      el.viewport.prepend(banner);
+    }
+
+    function cancelActiveRenders() {
+      while (state.activeTasks.length) {
+        const task = state.activeTasks.pop();
+        try { task.cancel(); } catch {}
+      }
+    }
+
     function setControlsEnabled(enabled) {
       [
         el.prevPage, el.nextPage, el.pageInput,
@@ -324,80 +255,90 @@
       ].forEach(ctrl => (ctrl.disabled = !enabled));
     }
 
-    function updateZoomLabel() {
+    function syncNavButtons() {
+      if (!state.pdfDoc) return;
+      el.prevPage.disabled = state.currentPage <= 1;
+      el.nextPage.disabled = state.currentPage >= state.pdfDoc.numPages;
       el.zoomReset.textContent = `${Math.round(state.scale * 100)}%`;
     }
 
     async function loadPdfFromBuffer(data, name) {
-      const loadingTask = pdfjsLib.getDocument({ data });
-      const pdfDoc = await loadingTask.promise;
-
+      cancelActiveRenders();
+      const pdfDoc = await pdfjsLib.getDocument({ data }).promise;
       state.pdfDoc = pdfDoc;
       state.currentPage = 1;
       state.matches = [];
       state.activeMatchIndex = -1;
       el.searchStatus.textContent = "";
       el.searchInput.value = "";
-
       el.docName.textContent = name;
-      el.docName.title = name;
       el.pageInput.max = pdfDoc.numPages;
       el.pageInput.value = 1;
       el.pageCount.textContent = `/ ${pdfDoc.numPages}`;
-
       setControlsEnabled(true);
-      await renderAllPages();
-      await extractAllText();
+      await renderAllPages({ resetScroll: true });
     }
 
-    async function renderAllPages() {
-      if (!state.pdfDoc || state.rendering) return;
-      state.rendering = true;
+    async function renderAllPages({ resetScroll = false } = {}) {
+      if (!state.pdfDoc) return;
+      const gen = ++state.renderGeneration;
+      cancelActiveRenders();
 
-      const scrollFraction =
-        el.viewport.scrollHeight > el.viewport.clientHeight
-          ? el.viewport.scrollTop / el.viewport.scrollHeight
-          : 0;
+      const prevScrollHeight = el.viewport.scrollHeight || 1;
+      const scrollRatio = resetScroll ? 0 : el.viewport.scrollTop / prevScrollHeight;
 
+      state.isSyncingScroll = true;
       el.viewport.innerHTML = "";
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      for (let pageNum = 1; pageNum <= state.pdfDoc.numPages; pageNum++) {
-        const page = await state.pdfDoc.getPage(pageNum);
-        const viewport = page.getViewport({ scale: state.scale });
+      try {
+        for (let pageNum = 1; pageNum <= state.pdfDoc.numPages; pageNum++) {
+          if (gen !== state.renderGeneration) return;
+          const page = await state.pdfDoc.getPage(pageNum);
+          const viewport = page.getViewport({ scale: state.scale });
+          const w = Math.max(1, Math.round(viewport.width));
+          const h = Math.max(1, Math.round(viewport.height));
 
-        const shell = document.createElement("div");
-        shell.className = "page-shell";
-        shell.dataset.page = pageNum;
-        shell.style.width = `${Math.floor(viewport.width)}px`;
-        shell.style.height = `${Math.floor(viewport.height)}px`;
+          const shell = document.createElement("div");
+          shell.className = "page-shell";
+          shell.dataset.page = pageNum;
+          shell.style.width = `${w}px`;
+          shell.style.height = `${h}px`;
 
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.floor(viewport.width * dpr);
-        canvas.height = Math.floor(viewport.height * dpr);
-        canvas.style.width = `${Math.floor(viewport.width)}px`;
-        canvas.style.height = `${Math.floor(viewport.height)}px`;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          canvas.style.width = `${w}px`;
+          canvas.style.height = `${h}px`;
 
-        const textLayer = document.createElement("div");
-        textLayer.className = "text-layer";
-        textLayer.style.width = `${Math.floor(viewport.width)}px`;
-        textLayer.style.height = `${Math.floor(viewport.height)}px`;
+          const textLayer = document.createElement("div");
+          textLayer.className = "text-layer";
+          textLayer.style.width = `${w}px`;
+          textLayer.style.height = `${h}px`;
 
-        shell.append(canvas, textLayer);
-        el.viewport.appendChild(shell);
+          shell.append(canvas, textLayer);
+          el.viewport.appendChild(shell);
 
-        const ctx = canvas.getContext("2d");
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        await page.render({ canvasContext: ctx, viewport }).promise;
+          const ctx = canvas.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const textContent = await page.getTextContent();
-        renderTextLayer(textContent, textLayer, viewport);
+          const renderTask = page.render({ canvasContext: ctx, viewport });
+          state.activeTasks.push(renderTask);
+          await renderTask.promise;
+
+          const textContent = await page.getTextContent();
+          renderTextLayer(textContent, textLayer, viewport);
+        }
+
+        if (gen !== state.renderGeneration) return;
+        el.viewport.scrollTop = scrollRatio * el.viewport.scrollHeight;
+        syncNavButtons();
+        runSearch(0);
+      } catch (err) {
+        if (err?.name !== "RenderingCancelledException") showError(err);
+      } finally {
+        state.isSyncingScroll = false;
       }
-
-      el.viewport.scrollTop = scrollFraction * el.viewport.scrollHeight;
-      state.rendering = false;
-      syncNavButtons();
-      applySearchHighlights();
     }
 
     function renderTextLayer(textContent, container, viewport) {
@@ -411,25 +352,9 @@
         span.style.left = `${tx[4]}px`;
         span.style.top = `${tx[5] - fontHeight}px`;
         span.style.fontSize = `${fontHeight}px`;
-        if (item.width > 0) {
-          const measured = span.getBoundingClientRect?.().width;
-          if (measured) {
-            const scaleX = (item.width * viewport.scale) / measured;
-            span.style.transform = `scaleX(${scaleX})`;
-          }
-        }
         frag.appendChild(span);
       }
-      container.appendChild(frag);
-    }
-
-    async function extractAllText() {
-      state.pageText = [];
-      for (let i = 1; i <= state.pdfDoc.numPages; i++) {
-        const page = await state.pdfDoc.getPage(i);
-        const tc = await page.getTextContent();
-        state.pageText.push(tc.items.map(it => it.str || "").join(" "));
-      }
+      container.replaceChildren(frag);
     }
 
     function goToPage(num) {
@@ -437,16 +362,9 @@
       const clamped = Math.max(1, Math.min(state.pdfDoc.numPages, Number(num) || 1));
       state.currentPage = clamped;
       el.pageInput.value = clamped;
-      const target = el.viewport.querySelector(`.page-shell[data-page="${clamped}"]`);
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.viewport.querySelector(`.page-shell[data-page="${clamped}"]`)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
       syncNavButtons();
-    }
-
-    function syncNavButtons() {
-      if (!state.pdfDoc) return;
-      el.prevPage.disabled = state.currentPage <= 1;
-      el.nextPage.disabled = state.currentPage >= state.pdfDoc.numPages;
-      updateZoomLabel();
     }
 
     async function fitToWidth() {
@@ -461,122 +379,67 @@
     function runSearch(step = 0) {
       const query = el.searchInput.value.trim().toLowerCase();
       state.matches = [];
+      el.viewport.querySelectorAll(".text-layer span.match").forEach(s => s.classList.remove("match", "active"));
 
       if (!query) {
         state.activeMatchIndex = -1;
         el.searchStatus.textContent = "";
-        applySearchHighlights();
         return;
       }
 
       const spans = [...el.viewport.querySelectorAll(".text-layer span")];
-      spans.forEach((span, idx) => {
-        if (span.textContent.toLowerCase().includes(query)) {
-          state.matches.push({ span, idx });
-        }
+      spans.forEach(span => {
+        if (span.textContent.toLowerCase().includes(query)) state.matches.push(span);
       });
 
       if (!state.matches.length) {
         state.activeMatchIndex = -1;
         el.searchStatus.textContent = "0 matches";
-        applySearchHighlights();
         return;
       }
 
-      if (state.activeMatchIndex === -1) {
-        state.activeMatchIndex = 0;
-      } else if (step !== 0) {
-        state.activeMatchIndex =
-          (state.activeMatchIndex + step + state.matches.length) % state.matches.length;
-      }
+      if (state.activeMatchIndex === -1) state.activeMatchIndex = 0;
+      else if (step !== 0) state.activeMatchIndex = (state.activeMatchIndex + step + state.matches.length) % state.matches.length;
 
-      applySearchHighlights();
+      state.matches.forEach((span, i) => {
+        span.classList.add("match");
+        if (i === state.activeMatchIndex) span.classList.add("active");
+      });
+
       const active = state.matches[state.activeMatchIndex];
-      const shell = active.span.closest(".page-shell");
-      if (shell) {
-        state.currentPage = Number(shell.dataset.page);
-        el.pageInput.value = state.currentPage;
-        syncNavButtons();
-        shell.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      active.closest(".page-shell")?.scrollIntoView({ behavior: "smooth", block: "center" });
       el.searchStatus.textContent = `${state.activeMatchIndex + 1} / ${state.matches.length}`;
     }
 
-    function applySearchHighlights() {
-      el.viewport.querySelectorAll(".text-layer span.match").forEach(s => {
-        s.classList.remove("match", "active");
-      });
-      state.matches.forEach((m, i) => {
-        m.span.classList.add("match");
-        if (i === state.activeMatchIndex) m.span.classList.add("active");
-      });
-    }
-
-    // Event wiring
-    const triggerFilePicker = () => el.fileInput.click();
-    el.openBtn.addEventListener("click", triggerFilePicker);
-    el.emptyOpenBtn.addEventListener("click", triggerFilePicker);
+    const triggerOpen = () => el.fileInput.click();
+    el.openBtn.addEventListener("click", triggerOpen);
+    el.emptyOpenBtn.addEventListener("click", triggerOpen);
 
     el.fileInput.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const buf = new Uint8Array(await file.arrayBuffer());
-      await loadPdfFromBuffer(buf, file.name);
+      await loadPdfFromBuffer(new Uint8Array(await file.arrayBuffer()), file.name);
     });
 
     el.prevPage.addEventListener("click", () => goToPage(state.currentPage - 1));
     el.nextPage.addEventListener("click", () => goToPage(state.currentPage + 1));
     el.pageInput.addEventListener("change", () => goToPage(el.pageInput.value));
-
-    el.zoomIn.addEventListener("click", async () => {
-      state.scale = Math.min(3.5, +(state.scale + 0.15).toFixed(2));
-      await renderAllPages();
-    });
-    el.zoomOut.addEventListener("click", async () => {
-      state.scale = Math.max(0.4, +(state.scale - 0.15).toFixed(2));
-      await renderAllPages();
-    });
-    el.zoomReset.addEventListener("click", async () => {
-      state.scale = 1;
-      await renderAllPages();
-    });
+    el.zoomIn.addEventListener("click", async () => { state.scale = Math.min(3.5, +(state.scale + 0.15).toFixed(2)); await renderAllPages(); });
+    el.zoomOut.addEventListener("click", async () => { state.scale = Math.max(0.4, +(state.scale - 0.15).toFixed(2)); await renderAllPages(); });
+    el.zoomReset.addEventListener("click", async () => { state.scale = 1; await renderAllPages(); });
     el.fitWidth.addEventListener("click", fitToWidth);
 
-    el.searchInput.addEventListener("input", () => {
-      state.activeMatchIndex = -1;
-      runSearch(0);
-    });
+    el.searchInput.addEventListener("input", () => { state.activeMatchIndex = -1; runSearch(0); });
     el.searchNext.addEventListener("click", () => runSearch(1));
     el.searchPrev.addEventListener("click", () => runSearch(-1));
 
-    // Drag & drop
-    ["dragenter", "dragover"].forEach(evt => {
-      el.viewport.addEventListener(evt, (e) => {
-        e.preventDefault();
-        el.viewport.classList.add("dragover");
-      });
-    });
-    ["dragleave", "drop"].forEach(evt => {
-      el.viewport.addEventListener(evt, (e) => {
-        e.preventDefault();
-        el.viewport.classList.remove("dragover");
-      });
-    });
-    el.viewport.addEventListener("drop", async (e) => {
-      const file = e.dataTransfer?.files?.[0];
-      if (!file || file.type !== "application/pdf") return;
-      const buf = new Uint8Array(await file.arrayBuffer());
-      await loadPdfFromBuffer(buf, file.name);
-    });
-
-    // Track current visible page while scrolling
     el.viewport.addEventListener("scroll", () => {
-      if (!state.pdfDoc) return;
-      const shells = [...el.viewport.querySelectorAll(".page-shell")];
+      if (!state.pdfDoc || state.isSyncingScroll) return;
       const vpRect = el.viewport.getBoundingClientRect();
       let bestPage = state.currentPage;
-      let bestOverlap = -1;
-      for (const s of shells) {
+      let bestOverlap = 0;
+
+      for (const s of el.viewport.querySelectorAll(".page-shell")) {
         const r = s.getBoundingClientRect();
         const overlap = Math.min(r.bottom, vpRect.bottom) - Math.max(r.top, vpRect.top);
         if (overlap > bestOverlap) {
@@ -584,27 +447,13 @@
           bestPage = Number(s.dataset.page);
         }
       }
-      if (bestPage !== state.currentPage) {
+
+      if (bestOverlap > 0 && bestPage !== state.currentPage) {
         state.currentPage = bestPage;
         el.pageInput.value = bestPage;
         syncNavButtons();
       }
     });
-
-    // Keyboard shortcuts
-    window.addEventListener("keydown", (e) => {
-      if (!state.pdfDoc) return;
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f") {
-        e.preventDefault();
-        el.searchInput.focus();
-      } else if (document.activeElement !== el.searchInput && e.key === "ArrowRight") {
-        goToPage(state.currentPage + 1);
-      } else if (document.activeElement !== el.searchInput && e.key === "ArrowLeft") {
-        goToPage(state.currentPage - 1);
-      }
-    });
-
-    updateZoomLabel();
   </script>
 </body>
 </html>
